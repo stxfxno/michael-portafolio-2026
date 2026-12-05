@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, LayoutGrid } from 'lucide-react';
+import { ArrowUpRight, LayoutGrid, Presentation } from 'lucide-react';
 import AppCaseStudy from './AppCaseStudy';
 import type { CaseStudy } from '../data/caseStudy';
 import { sinProposito } from '../data/sinProposito';
@@ -12,6 +12,9 @@ import ProjectArchive from './ProjectArchive';
 import SectionTitle from './SectionTitle';
 import Reveal from './Reveal';
 import { useLanguage } from '../context/LanguageContext';
+
+// Exposición de la tesis HapticLearn: se abre en el visor de Office para verla en el navegador.
+const HAPTIC_PPT = `https://view.officeapps.live.com/op/view.aspx?src=${encodeURIComponent('https://michaelcarmelino.com/docs/HapticLearn_Exposicion.pptx')}`;
 
 interface Project {
   title: string;
@@ -31,6 +34,7 @@ interface Project {
     github?: string;
     figma?: string;
     resources?: string;
+    presentation?: string; // diapositivas de la exposición
   };
 }
 
@@ -96,6 +100,11 @@ const ProjectRow = ({ project, index, onOpen }: { project: Project; index: numbe
               {project.githubLabel ?? t('projects.repository')} <ArrowUpRight size={14} />
             </a>
           )}
+          {project.links.presentation && (
+            <a href={project.links.presentation} target="_blank" rel="noopener noreferrer" className="link-arrow">
+              {language === 'es' ? 'Exposición' : 'Presentation'} <Presentation size={14} />
+            </a>
+          )}
           {project.links.figma && (
             <a href={project.links.figma} target="_blank" rel="noopener noreferrer" className="link-arrow">
               {t('projects.figma')} <ArrowUpRight size={14} />
@@ -159,7 +168,8 @@ const Projects = () => {
       githubLabel: "Repo del panel",
       links: {
         live: "https://haptic-learn-panel-main.vercel.app/",
-        github: "https://github.com/Haptic-Learn-Michael/haptic-learn-panel-main"
+        github: "https://github.com/Haptic-Learn-Michael/haptic-learn-panel-main",
+        presentation: HAPTIC_PPT
       }
     },
     {
@@ -264,7 +274,8 @@ const Projects = () => {
       githubLabel: "Panel repo",
       links: {
         live: "https://haptic-learn-panel-main.vercel.app/",
-        github: "https://github.com/Haptic-Learn-Michael/haptic-learn-panel-main"
+        github: "https://github.com/Haptic-Learn-Michael/haptic-learn-panel-main",
+        presentation: HAPTIC_PPT
       }
     },
     {
