@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, Github, Linkedin } from 'lucide-react';
+import { ArrowUpRight, Download, FileText, Github, Linkedin } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 import SectionTitle from './SectionTitle';
 import Reveal from './Reveal';
@@ -90,6 +90,14 @@ const Contact = () => {
             <a href="https://github.com/stxfxno" target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between border-b border-paper/20 pb-4 hover:text-violet transition-colors">
               <span className="flex items-center gap-4 font-display uppercase text-3xl"><Github size={22} /> GitHub</span>
               <ArrowUpRight className="group-hover:rotate-45 transition-transform" />
+            </a>
+            <a href="/cv/Michael-Carmelino-CV-2026-ES.pdf" download className="group flex items-center justify-between border-b border-paper/20 pb-4 hover:text-violet transition-colors">
+              <span className="flex items-center gap-4 font-display uppercase text-3xl"><FileText size={22} /> CV · Español</span>
+              <Download className="group-hover:translate-y-1 transition-transform" />
+            </a>
+            <a href="/cv/Michael-Carmelino-CV-2026-EN.pdf" download className="group flex items-center justify-between border-b border-paper/20 pb-4 hover:text-violet transition-colors">
+              <span className="flex items-center gap-4 font-display uppercase text-3xl"><FileText size={22} /> CV · English</span>
+              <Download className="group-hover:translate-y-1 transition-transform" />
             </a>
           </div>
         </Reveal>

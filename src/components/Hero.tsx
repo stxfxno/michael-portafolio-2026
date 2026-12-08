@@ -1,4 +1,4 @@
-import { ArrowDown } from 'lucide-react';
+import { ArrowDown, Download } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 const Hero = () => {
@@ -48,6 +48,13 @@ const Hero = () => {
             <div className="flex flex-wrap gap-4 fade-up" style={{ animationDelay: '0.8s' }}>
               <a href="#projects" className="btn-ink">
                 {es ? 'Ver trabajos' : 'See work'} <ArrowDown size={14} />
+              </a>
+              <a
+                href={es ? '/cv/Michael-Carmelino-CV-2026-ES.pdf' : '/cv/Michael-Carmelino-CV-2026-EN.pdf'}
+                download
+                className="btn-line"
+              >
+                {es ? 'Descargar CV' : 'Download CV'} <Download size={14} />
               </a>
               <a href="mailto:carmelino0213@gmail.com" className="btn-line">
                 carmelino0213@gmail.com
